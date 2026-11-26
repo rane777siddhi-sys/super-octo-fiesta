@@ -1,0 +1,272 @@
+/* =========================================================
+   MY FAVORITE THINGS - style.css
+   Sections: 1) Variables  2) Base  3) Hero  4) Categories
+             5) Cards (Flexbox)  6) Footer  7) Responsive
+   ========================================================= */
+
+/* ---------- 1) VARIABLES: colors, radius and shadow in one place ---------- */
+:root {
+  --plum: #2d1b4e;        /* dark text and hero background */
+  --coral: #f2556f;       /* main accent (buttons, movies) */
+  --marigold: #ffb020;    /* food accent */
+  --teal: #1fb5a0;        /* hobbies accent */
+  --cream: #fffaf5;       /* card background */
+  --text: #3b3150;        /* body text */
+
+  --radius: 20px;                                  /* same rounded corners everywhere */
+  --shadow: 0 10px 25px rgba(45, 27, 78, 0.12);    /* soft shadow for cards */
+}
+
+/* ---------- 2) BASE STYLES ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* padding never makes elements wider than expected */
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth jump when clicking the hero button */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--cream);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--plum);
+  line-height: 1.2;
+}
+
+/* ---------- 3) HERO SECTION ---------- */
+.hero {
+  display: flex;                 /* Flexbox used to center the hero text */
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;              /* keeps decorative circles inside the hero */
+  /* Gradient background instead of a plain color */
+  background: linear-gradient(135deg, #2d1b4e 0%, #5a2a82 55%, #c1407f 100%);
+}
+
+/* Two decorative circles made with pure CSS */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.hero::before {
+  width: 320px;
+  height: 320px;
+  top: -110px;
+  left: -90px;
+  background: rgba(255, 176, 32, 0.25);
+}
+.hero::after {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  right: -60px;
+  background: rgba(31, 181, 160, 0.28);
+}
+
+.hero-content {
+  position: relative;            /* keeps text above the circles */
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: clamp(2.6rem, 8vw, 4.5rem);  /* grows and shrinks with screen size */
+  margin-bottom: 1.2rem;
+}
+
+.hero-text {
+  color: #f1e8ff;
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+/* Button */
+.button {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--marigold);
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;          /* pill shape */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.button:hover {
+  background: #ffc54d;
+  transform: translateY(-3px);
+}
+.button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---------- 4) CATEGORY SECTIONS ---------- */
+.category {
+  padding: 5rem 1.5rem;
+}
+
+.category-inner {
+  max-width: 1100px;
+  margin: 0 auto;                /* centers the content block on large screens */
+  text-align: center;
+}
+
+.category h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+
+/* Short colored line under each section title */
+.category h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin: 0.8rem auto 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.category-intro {
+  margin: 1rem 0 3rem;
+  font-size: 1.1rem;
+}
+
+/* Each section gets its own accent color and soft background */
+.movies {
+  --accent: var(--coral);
+  background: linear-gradient(180deg, #fff0f3 0%, #ffe3ea 100%);
+}
+.food {
+  --accent: var(--marigold);
+  background: linear-gradient(180deg, #fff7e2 0%, #ffedc2 100%);
+}
+.hobbies {
+  --accent: var(--teal);
+  background: linear-gradient(180deg, #e4f8f4 0%, #cdf0ea 100%);
+}
+
+/* ---------- 5) CARDS (FLEXBOX) ---------- */
+
+/* The row that holds the 3 cards */
+.card-row {
+  display: flex;                 /* mandatory Flexbox */
+  flex-wrap: wrap;               /* cards move to the next line when space runs out */
+  justify-content: center;       /* centers the cards inside the section */
+  gap: 2rem;                     /* equal spacing between cards */
+}
+
+/* One card */
+.card {
+  flex: 1 1 280px;               /* can grow and shrink, starts at 280px wide */
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;        /* image on top, text below */
+  background: var(--cream);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;              /* image corners follow the card's rounded corners */
+  text-align: left;
+  border-bottom: 6px solid var(--accent);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(45, 27, 78, 0.2);
+}
+
+/* IMAGE PLACEHOLDER BOX
+   - Fixed 4:3 shape (aspect-ratio) so all 9 images look the same size
+   - Shows the "Add image here" label while the box is empty
+   - When you put an <img> inside, the label disappears automatically */
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ece6f5, #dcd2ec);
+}
+.card-image:empty::after {
+  content: "Add image here";
+  color: #7a6a99;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px dashed #a899c7;
+  border-radius: 12px;
+  padding: 0.5rem 1.2rem;
+}
+
+/* Styling for the real image once you add it */
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fills the box without stretching the picture */
+  display: block;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+.card-body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- 6) FOOTER ---------- */
+.footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--plum);
+  color: #d9ccee;
+}
+
+/* ---------- 7) RESPONSIVE DESIGN ---------- */
+
+/* Tablet: cards sit two per row, the last one stays centered */
+@media (max-width: 900px) {
+  .category {
+    padding: 4rem 1.25rem;
+  }
+  .card {
+    flex-basis: calc(50% - 1rem);
+  }
+}
+
+/* Mobile: cards stack in one column, no sideways scrolling */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 60vh;
+  }
+  .category {
+    padding: 3rem 1rem;
+  }
+  .card {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
